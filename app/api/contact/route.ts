@@ -2,14 +2,16 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 export async function POST(request: Request) {
+  let en = false;
   try {
     const body = await request.json();
     const { name, email, phone, message } = body;
+    en = body.lang === "en";
 
     // Validáció
     if (!name || !email || !message) {
       return NextResponse.json(
-        { error: "A név, email és üzenet mezők kötelezőek!" },
+        { error: en ? "Name, email and message are required!" : "A név, email és üzenet mezők kötelezőek!" },
         { status: 400 }
       );
     }
@@ -43,7 +45,9 @@ export async function POST(request: Request) {
       console.log("================================================");
       
       return NextResponse.json(
-        { error: "Az email szolgáltatás nincs konfigurálva. Kérlek, vedd fel a kapcsolatot közvetlenül: thegoodolddeveloper@gmail.com" },
+        { error: en
+            ? "The email service is not configured. Please contact me directly: thegoodolddeveloper@gmail.com"
+            : "Az email szolgáltatás nincs konfigurálva. Kérlek, vedd fel a kapcsolatot közvetlenül: thegoodolddeveloper@gmail.com" },
         { status: 503 }
       );
     }
@@ -124,7 +128,7 @@ Ez az email a DOOMester.hu kapcsolatfelvételi űrlapján keresztül érkezett.
       
       return NextResponse.json(
         { 
-          message: "Az üzenet sikeresen elküldve!",
+          message: en ? "Your message has been sent successfully!" : "Az üzenet sikeresen elküldve!",
           messageId: info.messageId 
         },
         { status: 200 }
@@ -137,12 +141,16 @@ Ez az email a DOOMester.hu kapcsolatfelvételi űrlapján keresztül érkezett.
       });
       
       // Részletesebb hibaüzenet
-      let errorMessage = "Hiba történt az email küldése során.";
-      
+      let errorMessage = en ? "An error occurred while sending the email." : "Hiba történt az email küldése során.";
+
       if (smtpError.code === "EAUTH") {
-        errorMessage = "SMTP hitelesítési hiba. Kérlek, ellenőrizd a .env.local fájlban a SMTP_USER és SMTP_PASS beállításokat. Gmail esetén App Password-t kell használni!";
+        errorMessage = en
+          ? "SMTP authentication error. Please check the SMTP_USER and SMTP_PASS settings in the .env.local file. With Gmail you must use an App Password!"
+          : "SMTP hitelesítési hiba. Kérlek, ellenőrizd a .env.local fájlban a SMTP_USER és SMTP_PASS beállításokat. Gmail esetén App Password-t kell használni!";
       } else if (smtpError.code === "ECONNECTION") {
-        errorMessage = "Nem sikerült csatlakozni az SMTP szerverhez. Kérlek, ellenőrizd a SMTP_HOST és SMTP_PORT beállításokat.";
+        errorMessage = en
+          ? "Could not connect to the SMTP server. Please check the SMTP_HOST and SMTP_PORT settings."
+          : "Nem sikerült csatlakozni az SMTP szerverhez. Kérlek, ellenőrizd a SMTP_HOST és SMTP_PORT beállításokat.";
       }
       
       // Fallback: logoljuk az adatokat
@@ -161,7 +169,7 @@ Ez az email a DOOMester.hu kapcsolatfelvételi űrlapján keresztül érkezett.
   } catch (error) {
     console.error("Unexpected error:", error);
     return NextResponse.json(
-      { error: "Váratlan hiba történt. Kérlek, próbáld újra később." },
+      { error: en ? "An unexpected error occurred. Please try again later." : "Váratlan hiba történt. Kérlek, próbáld újra később." },
       { status: 500 }
     );
   }

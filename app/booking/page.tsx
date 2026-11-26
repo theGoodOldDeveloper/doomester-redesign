@@ -4,8 +4,63 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/lib/LanguageContext";
+
+const content = {
+  hu: {
+    title: "Ingyenes 15 perces konzultáció foglalása",
+    lead: "Foglalj időpontot egy ingyenes, 15 perces konzultációra! Együtt átbeszéljük az otthonod igényeit, és készítünk egy személyre szabott ajánlatot.",
+    expect: "Mit várhatsz a konzultáció során?",
+    items: [
+      "Igényfelmérés és tanácsadás",
+      "Személyre szabott ajánlat készítése",
+      "Kérdések megválaszolása",
+      "Nincs kötelezettség, csak baráti beszélgetés",
+    ],
+    name: "Név *",
+    namePh: "Teljes neved",
+    email: "Email cím *",
+    emailPh: "email@pelda.hu",
+    phone: "Telefonszám *",
+    date: "Előnyben részesített dátum",
+    time: "Előnyben részesített időpont",
+    timePh: "Válassz időpontot",
+    message: "Üzenet (opcionális)",
+    messagePh: "Van valami konkrét kérdésed vagy igényed?",
+    submit: "Időpont foglalása",
+    or: "Vagy",
+    back: "vissza a főoldalra",
+  },
+  en: {
+    title: "Book a free 15-minute consultation",
+    lead: "Book a time for a free, 15-minute consultation! Together we'll go through your home's needs and prepare a personalised offer.",
+    expect: "What can you expect from the consultation?",
+    items: [
+      "Needs assessment and advice",
+      "Preparing a personalised offer",
+      "Answering your questions",
+      "No obligation, just a friendly chat",
+    ],
+    name: "Name *",
+    namePh: "Your full name",
+    email: "Email address *",
+    emailPh: "email@example.com",
+    phone: "Phone number *",
+    date: "Preferred date",
+    time: "Preferred time",
+    timePh: "Choose a time",
+    message: "Message (optional)",
+    messagePh: "Do you have a specific question or need?",
+    submit: "Book a time",
+    or: "Or",
+    back: "back to the home page",
+  },
+};
 
 export default function BookingPage() {
+  const { lang } = useLanguage();
+  const c = content[lang];
+
   return (
     <main className="min-h-screen">
       <Header />
@@ -17,41 +72,30 @@ export default function BookingPage() {
           className="max-w-2xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-medium"
         >
           <h1 className="text-3xl md:text-4xl font-bold mb-6 gradient-text">
-            Ingyenes 15 perces konzultáció foglalása
+            {c.title}
           </h1>
           <p className="text-gray-700 mb-8 leading-relaxed">
-            Foglalj időpontot egy ingyenes, 15 perces konzultációra! Együtt átbeszéljük 
-            az otthonod igényeit, és készítünk egy személyre szabott ajánlatot.
+            {c.lead}
           </p>
           
           <div className="bg-gradient-to-r from-primary-50 to-cyan-50 rounded-2xl p-6 mb-8">
             <h2 className="text-xl font-semibold mb-4 text-gray-800">
-              Mit várhatsz a konzultáció során?
+              {c.expect}
             </h2>
             <ul className="space-y-2 text-gray-700">
-              <li className="flex items-start gap-2">
-                <span className="text-primary-600 font-bold">✓</span>
-                <span>Igényfelmérés és tanácsadás</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary-600 font-bold">✓</span>
-                <span>Személyre szabott ajánlat készítése</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary-600 font-bold">✓</span>
-                <span>Kérdések megválaszolása</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary-600 font-bold">✓</span>
-                <span>Nincs kötelezettség, csak baráti beszélgetés</span>
-              </li>
+              {c.items.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <span className="text-primary-600 font-bold">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
           
           <form className="space-y-6">
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                Név *
+                {c.name}
               </label>
               <input
                 type="text"
@@ -59,13 +103,13 @@ export default function BookingPage() {
                 name="name"
                 required
                 className="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                placeholder="Teljes neved"
+                placeholder={c.namePh}
               />
             </div>
             
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                Email cím *
+                {c.email}
               </label>
               <input
                 type="email"
@@ -73,13 +117,13 @@ export default function BookingPage() {
                 name="email"
                 required
                 className="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                placeholder="email@pelda.hu"
+                placeholder={c.emailPh}
               />
             </div>
             
             <div>
               <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                Telefonszám *
+                {c.phone}
               </label>
               <input
                 type="tel"
@@ -93,7 +137,7 @@ export default function BookingPage() {
             
             <div>
               <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-2">
-                Előnyben részesített dátum
+                {c.date}
               </label>
               <input
                 type="date"
@@ -105,14 +149,14 @@ export default function BookingPage() {
             
             <div>
               <label htmlFor="time" className="block text-sm font-medium text-gray-700 mb-2">
-                Előnyben részesített időpont
+                {c.time}
               </label>
               <select
                 id="time"
                 name="time"
                 className="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
               >
-                <option value="">Válassz időpontot</option>
+                <option value="">{c.timePh}</option>
                 <option value="09:00">09:00</option>
                 <option value="10:00">10:00</option>
                 <option value="11:00">11:00</option>
@@ -127,14 +171,14 @@ export default function BookingPage() {
             
             <div>
               <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                Üzenet (opcionális)
+                {c.message}
               </label>
               <textarea
                 id="message"
                 name="message"
                 rows={4}
                 className="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all resize-none"
-                placeholder="Van valami konkrét kérdésed vagy igényed?"
+                placeholder={c.messagePh}
               />
             </div>
             
@@ -144,15 +188,15 @@ export default function BookingPage() {
               whileTap={{ scale: 0.95 }}
               className="w-full bg-gradient-to-r from-primary-600 to-cyan-600 text-white px-8 py-4 rounded-2xl font-semibold shadow-medium hover:shadow-glow transition-all duration-300"
             >
-              Időpont foglalása
+              {c.submit}
             </motion.button>
           </form>
           
           <div className="mt-8 pt-8 border-t border-gray-200">
             <p className="text-sm text-gray-600 text-center">
-              Vagy{" "}
+              {c.or}{" "}
               <Link href="/" className="text-primary-600 hover:underline font-medium">
-                vissza a főoldalra
+                {c.back}
               </Link>
             </p>
           </div>

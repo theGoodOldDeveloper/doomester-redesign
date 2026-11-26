@@ -1,0 +1,3 @@
+name: Climate and heating control - Serious savings, stable comfort
+description: Intelligent temperature control that learns your preferences and automatically sets the desired temperature. An energy-saving and comfortable solution.
+modaldescription: Home Assistant enables intelligent control of climate and heating systems. The system learns your daily routine and automatically adjusts the temperature when you arrive home or leave. It can be integrated with most modern air conditioners, thermostats and heating systems. The system takes into account the outside temperature, sunshine and the use of rooms, providing optimal comfort and energy savings.

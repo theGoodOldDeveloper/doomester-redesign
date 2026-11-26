@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const lang = new URL(request.url).searchParams.get("lang") === "en" ? "en" : "hu";
   const examples = [];
   const dataDir = path.join(process.cwd(), "public", "data");
 
@@ -15,7 +16,11 @@ export async function GET() {
         break;
       }
 
-      const fileContent = fs.readFileSync(filePath, "utf-8");
+      const translatedPath = path.join(dataDir, `example${id}.${lang}.txt`);
+      const fileContent = fs.readFileSync(
+        lang !== "hu" && fs.existsSync(translatedPath) ? translatedPath : filePath,
+        "utf-8"
+      );
       const lines = fileContent.split("\n");
       
       const example: {

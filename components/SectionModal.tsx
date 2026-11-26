@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect } from "react";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface SectionModalProps {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface SectionModalProps {
 }
 
 export default function SectionModal({ isOpen, onClose, title, children }: SectionModalProps) {
+  const { lang } = useLanguage();
+
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -54,7 +57,7 @@ export default function SectionModal({ isOpen, onClose, title, children }: Secti
                 </h3>
                 <button
                   onClick={onClose}
-                  aria-label="Bezárás"
+                  aria-label={lang === "en" ? "Close" : "Bezárás"}
                   className="flex-shrink-0 w-8 h-8 rounded-lg bg-amber-dim border border-amber-border text-amber-accent flex items-center justify-center hover:bg-[rgba(240,140,60,0.2)] transition-colors text-lg font-bold"
                 >
                   ×

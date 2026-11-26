@@ -1,8 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/LanguageContext";
+
+const content = {
+  hu: {
+    lead: "És akik már használják, azok az első nap végén rendszerint ezt mondják:",
+    quote: "„Ez jó mulatság, férfi munka volt!\"",
+  },
+  en: {
+    lead: "And those who already use it usually say this at the end of the first day:",
+    quote: "“Great fun — real man's work!”",
+  },
+};
 
 export default function Testimonial() {
+  const { lang } = useLanguage();
+  const c = content[lang];
+
   return (
     <section className="container-custom py-6">
       <motion.div
@@ -24,9 +39,9 @@ export default function Testimonial() {
 
           <div className="relative z-10">
             <p className="font-lora italic text-lg md:text-xl text-cream leading-relaxed">
-              És akik már használják, azok az első nap végén rendszerint ezt mondják:{" "}
+              {c.lead}{" "}
               <span className="font-semibold text-amber-accent">
-                „Ez jó mulatság, férfi munka volt!"
+                {c.quote}
               </span>
             </p>
           </div>

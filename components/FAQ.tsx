@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useLanguage } from "@/lib/LanguageContext";
 
 type Category = "Összes" | "Általános" | "Telepítés & Eszközök" | "Árképzés" | "Próbaidőszak";
 
@@ -11,7 +12,7 @@ interface FAQItem {
   category: Exclude<Category, "Összes">;
 }
 
-const faqs: FAQItem[] = [
+const faqsHu: FAQItem[] = [
   {
     category: "Általános",
     question: "Ez biztos nagyon bonyolult — én nem értek a számítógépekhez. Nekem való ez egyáltalán?",
@@ -64,9 +65,87 @@ const faqs: FAQItem[] = [
   },
 ];
 
+const faqsEn: FAQItem[] = [
+  {
+    category: "Általános",
+    question: "This must be really complicated — I don't understand computers. Is this even for me?",
+    answer: "That's exactly why DOOMester exists. You configure nothing, you program nothing — I do it all. What you get: a clean interface on your phone where you can control everything with buttons and Hungarian voice commands. If you can use a smartphone, you can use a smart home.",
+  },
+  {
+    category: "Általános",
+    question: "Will my partner be able to use it too? I don't want to be the only “engineer” in the house.",
+    answer: "This is one of the most important design principles. I set up every system so that even the least tech-friendly family member can use it comfortably. Separate user accounts, a simple interface, and — perhaps most importantly — the physical switches don't disappear either. If something freezes (which is rare, but can happen), the traditional switch works just the same.",
+  },
+  {
+    category: "Általános",
+    question: "How much does it cost per month? Are there hidden costs?",
+    answer: "The Home Assistant software is free — forever. No monthly fee, no subscription, no premium package. You only pay for the devices (bulbs, sensors, gate module), and optionally for the Nabu Casa cloud service (~3,000 HUF/month), which provides convenient remote access. Everything works without it — you just can't reach it remotely. DOOMester does everything for a one-off installation fee, and maintenance is an on-demand package.",
+  },
+  {
+    category: "Telepítés & Eszközök",
+    question: "How long does setup take? Will it paralyse the home for days?",
+    answer: "Installing an average system (10–15 devices) takes 1–2 days. Your existing switches and devices keep working the whole time — the smartening is gradual, you don't have to put life on hold. The base system itself is up in 15–30 minutes; the rest is setting up the devices and automations.",
+  },
+  {
+    category: "Telepítés & Eszközök",
+    question: "Does it work with my existing smart devices? Or do I have to buy everything new?",
+    answer: "Almost certainly yes. As the saying goes: “A device that can't be integrated into HA doesn't exist.” Home Assistant knows devices from thousands of manufacturers. If you have a smart bulb, a smart A/C, a smart gate opener — it can almost certainly be integrated. I assess your existing devices and tell you what's usable and what isn't — before we buy anything.",
+  },
+  {
+    category: "Telepítés & Eszközök",
+    question: "What hardware does the system need?",
+    answer: "The base system is a Raspberry Pi 4 or a small NUC mini PC — hardware worth roughly 30–50 thousand forints. Home Assistant, which is free, is installed on it. The smart devices (bulbs, switches, sensors) can be added gradually — you don't have to buy everything at once. I recommend the best value-for-money devices and commission them.",
+  },
+  {
+    category: "Árképzés",
+    question: "What does the DOOMester service cost?",
+    answer: "The price depends on your needs: a basic system (5–10 devices, basic automations) is cheaper than a complex one with 30+ devices. I can give you an exact price after the free consultation, once we've assessed your needs. There are no hidden fees: a one-off installation fee, and optionally a monthly maintenance package if you'd like me to monitor the system continuously.",
+  },
+  {
+    category: "Árképzés",
+    question: "When does the investment pay off?",
+    answer: "In an average household, energy savings (optimising heating, cooling and lighting) come to 40,000–100,000 forints a year. Depending on the system's cost and the savings, it usually pays for itself in 2–4 years — after that it's pure profit. The time saved and the comfort can't be counted in money.",
+  },
+  {
+    category: "Próbaidőszak",
+    question: "What if I don't like it after all? Can the original state be restored?",
+    answer: "Yes. Installing Home Assistant doesn't affect your existing devices — they keep working the way they did before commissioning. If for any reason you want to restore the original state, it can be done. In practice there hasn't been an example of this yet — but the option is there.",
+  },
+  {
+    category: "Próbaidőszak",
+    question: "Is there a warranty? What if something breaks?",
+    answer: "Yes. After installation I fix any problems with the system free of charge for 30 days. After that, an optional maintenance package is available, in which I monitor the system remotely and notify you if something's wrong — before you notice it. The hardware devices come with a manufacturer's warranty.",
+  },
+];
+
 const categories: Category[] = ["Összes", "Általános", "Telepítés & Eszközök", "Árképzés", "Próbaidőszak"];
 
+const categoryLabels: Record<"hu" | "en", Record<Category, string>> = {
+  hu: {
+    "Összes": "Összes",
+    "Általános": "Általános",
+    "Telepítés & Eszközök": "Telepítés & Eszközök",
+    "Árképzés": "Árképzés",
+    "Próbaidőszak": "Próbaidőszak",
+  },
+  en: {
+    "Összes": "All",
+    "Általános": "General",
+    "Telepítés & Eszközök": "Installation & Devices",
+    "Árképzés": "Pricing",
+    "Próbaidőszak": "Trial period",
+  },
+};
+
+const labels = {
+  hu: { label: "Kérdések", h2: "Amit mindenki megkérdez" },
+  en: { label: "Questions", h2: "What everyone asks" },
+};
+
 export default function FAQ() {
+  const { lang } = useLanguage();
+  const faqs = lang === "en" ? faqsEn : faqsHu;
+  const t = labels[lang];
   const [activeCategory, setActiveCategory] = useState<Category>("Összes");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -82,9 +161,9 @@ export default function FAQ() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="section-label mb-4">Kérdések</div>
+        <div className="section-label mb-4">{t.label}</div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-cream tracking-tight leading-[1.25] mb-8 pb-1 font-manrope">
-          Amit mindenki megkérdez
+          {t.h2}
         </h2>
 
         {/* Category filter */}
@@ -99,7 +178,7 @@ export default function FAQ() {
                   : "bg-dark-card border border-card-border text-cream-muted hover:text-cream"
               }`}
             >
-              {cat}
+              {categoryLabels[lang][cat]}
             </button>
           ))}
         </div>

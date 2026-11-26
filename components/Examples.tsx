@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import ExampleCard from "./ExampleCard";
 import ExampleModal from "./ExampleModal";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface Example {
   id: number;
@@ -14,7 +15,7 @@ interface Example {
   modalDescription: string;
 }
 
-const automations = [
+const automationsHu = [
   { icon: "🎬", title: `A "Mozizunk" parancs`, description: `Egyetlen gomb vagy hangutasítás: a redőny lassan lehúzódik, a nappali lámpa elhalványul 20%-ra, a TV bekapcsol. Film vége után fordítva: felmegy a lámpa, feltekeredik a redőny. Három távirányító helyett egy mondat.` },
   { icon: "🌅", title: "Kelő nap ébresztő", description: `Az ébresztő szól → a HA 10 perc alatt, fokozatosan emeli a fényerőt a hálószobában, mint egy kelő nap. Egyidejűleg beindul a fürdőszobában a fűtés. Nem kell dermesztő csempén ébredni — és hangos csipogó sem kell.` },
   { icon: "🌧️", title: "Esős nap = nem locsolunk", description: `Ha az előző 24 órában esett, a locsolórendszer nem indul el — még ha a programban „kedd, 7:00" szerepel is. Talajnedvesség-érzékelővel még pontosabb. Vége a felesleges öntözésnek.` },
@@ -29,16 +30,40 @@ const automations = [
   { icon: "🌈", title: "Jelzőfény riasztási fokozatok", description: `Egy egyszerű okosizzó jelzőfényként: zöld = minden oké. Sárga = valami figyelmet igényel. Piros villogás = azonnali figyelmeztetés. Éjszaka is tudod a kapu állapotát — anélkül, hogy telefonra kellene nyúlni.` },
 ];
 
+const automationsEn = [
+  { icon: "🎬", title: `The “Movie time” command`, description: `A single button or voice command: the blind slowly lowers, the living-room light dims to 20%, the TV switches on. After the film it works in reverse: the light comes up, the blind rolls up. One sentence instead of three remote controls.` },
+  { icon: "🌅", title: "Sunrise alarm", description: `The alarm sounds → over 10 minutes HA gradually raises the brightness in the bedroom, like a rising sun. At the same time the bathroom heating switches on. No need to wake up on freezing tiles — and no loud beeper needed.` },
+  { icon: "🌧️", title: "Rainy day = no watering", description: `If it rained in the previous 24 hours, the irrigation system doesn't start — even if “Tuesday, 7:00” is in the schedule. Even more precise with a soil moisture sensor. No more needless watering.` },
+  { icon: "🪟", title: "Open window + heating = illogical", description: `In winter you open the window to air the room and forget the radiator. After 5 minutes HA switches the heating off in that room. When you close the window, it switches it back on. No need to think about it.` },
+  { icon: "🚪", title: "The gate traffic-light system", description: `A small coloured bulb at the entrance: green = gate closed. Yellow = open for 2 minutes. Red = open for 5 minutes + notification. After 10 minutes a voice message: “Hey, the gate's been open for 10 minutes now.” No need to ask — you can see.` },
+  { icon: "🌙", title: `“Good night” — and done`, description: `You say into the speaker: “Good night.” HA switches off every light, puts the A/C into night mode, checks the gate. If it's open, it speaks up. If everything's fine — silence. One sentence instead of 10 button presses.` },
+  { icon: "📦", title: "Courier at the gate — and you're elsewhere", description: `The camera detects motion at the gate → notification to your phone. You open the gate remotely, watch on the camera as they put the parcel in, then close it. No more “you weren't home” notice slips.` },
+  { icon: "🧺", title: "Washing machine done — remember to move it", description: `HA monitors the washing machine's power consumption. When it finishes (consumption drops), a notification: “The wash is done — move it before it goes sour!” No more damp, souring clothes left in the machine.` },
+  { icon: "🌓", title: "Sunset = garden lights on", description: `The garden light switches on exactly 15 minutes after sunset — and that falls on a different time every day. It switches off at midnight. You never have to wonder: did I leave the garden lit?` },
+  { icon: "👥", title: "Everyone's left = economy mode", description: `When the last smartphone has left home, HA switches off all unnecessary lights and puts the A/C into economy mode. When the first phone returns → everything is restored. By the time you walk through the door, it's already warm and lit.` },
+  { icon: "💧", title: "Water leak — immediately, not the next day", description: `A small sensor goes under the washing machine, the boiler, the dishwasher. If it detects water: an instant phone notification. No “I'll check it this evening” — it alerts you immediately, before more serious damage occurs.` },
+  { icon: "🌈", title: "Signal-light alarm levels", description: `A simple smart bulb as a signal light: green = all OK. Yellow = something needs attention. Flashing red = immediate warning. You know the gate's status at night too — without reaching for your phone.` },
+];
+
+const labels = {
+  hu: { label: "Automatizálás", h2: "Példák az automatizálásra" },
+  en: { label: "Automation", h2: "Automation examples" },
+};
+
 export default function Examples() {
+  const { lang } = useLanguage();
+  const automations = lang === "en" ? automationsEn : automationsHu;
+  const t = labels[lang];
   const [examples, setExamples] = useState<Example[]>([]);
   const [selectedExample, setSelectedExample] = useState<Example | null>(null);
 
   useEffect(() => {
-    fetch("/api/examples")
+    setSelectedExample(null);
+    fetch(`/api/examples?lang=${lang}`)
       .then((res) => res.json())
       .then((data) => setExamples(data))
       .catch(() => {});
-  }, []);
+  }, [lang]);
 
   return (
     <section id="peldak" className="container-custom py-12 md:py-16">
@@ -48,9 +73,9 @@ export default function Examples() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="section-label mb-4">Automatizálás</div>
+        <div className="section-label mb-4">{t.label}</div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-cream tracking-tight leading-[1.25] mb-10 pb-1 font-manrope">
-          Példák az automatizálásra
+          {t.h2}
         </h2>
 
         {examples.length > 0 && (

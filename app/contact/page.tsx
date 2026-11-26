@@ -5,8 +5,50 @@ import Link from "next/link";
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/lib/LanguageContext";
+
+const content = {
+  hu: {
+    title: "Kapcsolatfelvételi űrlap",
+    lead: "Töltsd ki az alábbi űrlapot, és hamarosan felveszem veled a kapcsolatot!",
+    name: "Név *",
+    namePh: "Teljes neved",
+    email: "Email cím *",
+    emailPh: "email@pelda.hu",
+    phone: "Telefonszám",
+    message: "Üzenet *",
+    messagePh: "Írd le, miben segíthetek...",
+    sending: "Küldés...",
+    send: "Üzenet küldése",
+    or: "Vagy",
+    back: "vissza a főoldalra",
+    success: "Az üzenet sikeresen elküldve! Hamarosan válaszolok.",
+    errorSend: "Hiba történt az üzenet küldése során.",
+    errorGeneric: "Hiba történt. Kérlek, próbáld újra később.",
+  },
+  en: {
+    title: "Contact form",
+    lead: "Fill in the form below and I'll get in touch with you shortly!",
+    name: "Name *",
+    namePh: "Your full name",
+    email: "Email address *",
+    emailPh: "email@example.com",
+    phone: "Phone number",
+    message: "Message *",
+    messagePh: "Tell me how I can help...",
+    sending: "Sending...",
+    send: "Send message",
+    or: "Or",
+    back: "back to the home page",
+    success: "Your message has been sent successfully! I'll reply soon.",
+    errorSend: "An error occurred while sending the message.",
+    errorGeneric: "An error occurred. Please try again later.",
+  },
+};
 
 export default function ContactPage() {
+  const { lang } = useLanguage();
+  const c = content[lang];
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -28,17 +70,17 @@ export default function ContactPage() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, lang }),
       });
       const data = await response.json();
       if (response.ok) {
-        setSubmitStatus({ type: "success", message: "Az üzenet sikeresen elküldve! Hamarosan válaszolok." });
+        setSubmitStatus({ type: "success", message: c.success });
         setFormData({ name: "", email: "", phone: "", message: "" });
       } else {
-        setSubmitStatus({ type: "error", message: data.error || "Hiba történt az üzenet küldése során." });
+        setSubmitStatus({ type: "error", message: data.error || c.errorSend });
       }
     } catch {
-      setSubmitStatus({ type: "error", message: "Hiba történt. Kérlek, próbáld újra később." });
+      setSubmitStatus({ type: "error", message: c.errorGeneric });
     } finally {
       setIsSubmitting(false);
     }
@@ -59,10 +101,10 @@ export default function ContactPage() {
         >
           <div className="bg-dark-card border border-card-border rounded-2xl p-8 md:p-12">
             <h1 className="text-3xl md:text-4xl font-extrabold mb-3 text-amber-accent font-manrope">
-              Kapcsolatfelvételi űrlap
+              {c.title}
             </h1>
             <p className="font-lora text-cream-muted text-base leading-relaxed mb-8">
-              Töltsd ki az alábbi űrlapot, és hamarosan felveszem veled a kapcsolatot!
+              {c.lead}
             </p>
 
             {submitStatus.type && (
@@ -81,7 +123,7 @@ export default function ContactPage() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="name" className={labelClass}>Név *</label>
+                <label htmlFor="name" className={labelClass}>{c.name}</label>
                 <input
                   type="text"
                   id="name"
@@ -89,13 +131,13 @@ export default function ContactPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className={inputClass}
-                  placeholder="Teljes neved"
+                  placeholder={c.namePh}
                   disabled={isSubmitting}
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className={labelClass}>Email cím *</label>
+                <label htmlFor="email" className={labelClass}>{c.email}</label>
                 <input
                   type="email"
                   id="email"
@@ -103,13 +145,13 @@ export default function ContactPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={inputClass}
-                  placeholder="email@pelda.hu"
+                  placeholder={c.emailPh}
                   disabled={isSubmitting}
                 />
               </div>
 
               <div>
-                <label htmlFor="phone" className={labelClass}>Telefonszám</label>
+                <label htmlFor="phone" className={labelClass}>{c.phone}</label>
                 <input
                   type="tel"
                   id="phone"
@@ -122,7 +164,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="message" className={labelClass}>Üzenet *</label>
+                <label htmlFor="message" className={labelClass}>{c.message}</label>
                 <textarea
                   id="message"
                   required
@@ -130,7 +172,7 @@ export default function ContactPage() {
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className={`${inputClass} resize-none`}
-                  placeholder="Írd le, miben segíthetek..."
+                  placeholder={c.messagePh}
                   disabled={isSubmitting}
                 />
               </div>
@@ -142,15 +184,15 @@ export default function ContactPage() {
                 disabled={isSubmitting}
                 className="w-full bg-amber-accent hover:bg-amber-light text-dark font-extrabold text-sm tracking-[0.06em] uppercase px-8 py-4 rounded-xl transition-colors font-syne disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? "Küldés..." : "Üzenet küldése"}
+                {isSubmitting ? c.sending : c.send}
               </motion.button>
             </form>
 
             <div className="mt-8 pt-6 border-t border-card-border text-center">
               <p className="font-lora text-sm text-cream-muted">
-                Vagy{" "}
+                {c.or}{" "}
                 <Link href="/" className="text-amber-accent hover:text-amber-light transition-colors font-semibold">
-                  vissza a főoldalra
+                  {c.back}
                 </Link>
               </p>
             </div>

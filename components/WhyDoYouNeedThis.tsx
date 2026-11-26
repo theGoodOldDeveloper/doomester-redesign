@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import SectionModal from "./SectionModal";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface Card {
   icon: string;
@@ -12,7 +13,7 @@ interface Card {
   modalContent: React.ReactNode;
 }
 
-const cards: Card[] = [
+const cardsHu: Card[] = [
   {
     icon: "📱",
     title: "5 app helyett 1 — végre.",
@@ -91,7 +92,107 @@ const cards: Card[] = [
   },
 ];
 
+const cardsEn: Card[] = [
+  {
+    icon: "📱",
+    title: "5 apps replaced by 1 — finally.",
+    bullets: [
+      "Smart bulbs, A/C, gate, camera — each lives in its own app on your phone",
+      "When the internet goes down, all the factory “smart” gadgets instantly turn dumb",
+      "The DOOMester system brings everything into one interface — with or without internet",
+    ],
+    modalTitle: "5 apps replaced by 1 — finally.",
+    modalContent: (
+      <>
+        <p>
+          Remember the old home-video days? VHS, DVD, satellite receiver, hi-fi tower — 5 remote
+          controls on the coffee table. The smart home industry brought us the same evolution: a
+          bulb app, an A/C app, a gate app, a camera app, a sprinkler app... and if your phone
+          happens to be out of charge, you just stand there staring.
+        </p>
+        <p>
+          The DOOMester system sweeps that industry off the table. One single application where
+          all your devices talk to each other too — and most importantly, it works completely on
+          its own even when the internet goes down. The lights switch, the gate opens, the
+          automations run. Because the system doesn&apos;t live somewhere in a cloud, but in your own
+          home, in a small box.
+        </p>
+      </>
+    ),
+  },
+  {
+    icon: "🤝",
+    title: "I do everything — you just enjoy it",
+    bullets: [
+      "Planning, installation, setup, automations — my job, not yours",
+      "You get a clean interface your partner will happily use too (tested! 😄)",
+      "I don't leave you alone afterwards either: I monitor remotely and let you know if something's off",
+    ],
+    modalTitle: "I do everything — you just enjoy it",
+    modalContent: (
+      <>
+        <p>
+          DOOMester is not a do-it-yourself kit. I know that the idea of a smart home makes many
+          people picture months of watching YouTube videos and something breaking every other
+          weekend. This is the opposite of what I offer.
+        </p>
+        <p>
+          The process is simple: we assess your needs, we design the system, I commission it —
+          within a few days, depending on its size — and the next morning you wake up to the
+          heating already pleasantly warm by the time you reach the bathroom. From then on I
+          monitor the system remotely, and if something breaks or you want to expand it, I&apos;ll let
+          you know. There&apos;s a reference home too: every device runs live at mine — I don&apos;t show it
+          to you out of a box, I recommend it from my own experience.
+        </p>
+      </>
+    ),
+  },
+  {
+    icon: "🔒",
+    title: "Your data stays at home",
+    bullets: [
+      "Amazon Alexa and Google Home upload your every habit to their own servers",
+      "The DOOMester system runs in your home — nobody analyses you, nobody watches",
+      "No cloud to depend on, no manufacturer who can switch off your device",
+    ],
+    modalTitle: "Your data stays at home",
+    modalContent: (
+      <>
+        <p>
+          Have you ever considered that Alexa or Google Home knows exactly when you get up, when
+          you leave home, when you go to bed, what temperature you set the A/C to, and what you
+          say into the speaker? That data doesn&apos;t vanish — it&apos;s processed, analysed and used.
+        </p>
+        <p>
+          The Home Assistant system, by contrast, is local: all data, every command, every
+          automation runs on your own machine. It doesn&apos;t depend on anyone else&apos;s server, doesn&apos;t
+          disappear if the manufacturer goes bankrupt, and doesn&apos;t get more expensive because
+          of a new subscription model. The system is yours — forever.
+        </p>
+      </>
+    ),
+  },
+];
+
+const labels = {
+  hu: {
+    label: "Miért kell ez neked",
+    h2: "Az okosotthon ígéret eddig nem teljesült",
+    lead: "5 app, 5 távirányító, és ha lefagy az internet — semmi sem működik. A DOOMester rendszer ezeket söpri le az asztalról.",
+    details: "Részletek →",
+  },
+  en: {
+    label: "Why you need this",
+    h2: "So far, the smart home promise hasn't been delivered",
+    lead: "5 apps, 5 remote controls, and when the internet drops — nothing works. The DOOMester system sweeps all of that off the table.",
+    details: "Details →",
+  },
+};
+
 export default function WhyDoYouNeedThis() {
+  const { lang } = useLanguage();
+  const cards = lang === "en" ? cardsEn : cardsHu;
+  const t = labels[lang];
   const [openModal, setOpenModal] = useState<number | null>(null);
 
   return (
@@ -102,12 +203,12 @@ export default function WhyDoYouNeedThis() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="section-label mb-4">Miért kell ez neked</div>
+        <div className="section-label mb-4">{t.label}</div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-cream tracking-tight leading-[1.25] mb-3 pb-1 font-manrope">
-          Az okosotthon ígéret eddig nem teljesült
+          {t.h2}
         </h2>
         <p className="font-lora italic text-cream-muted text-base md:text-lg leading-relaxed mb-10 max-w-2xl">
-          5 app, 5 távirányító, és ha lefagy az internet — semmi sem működik. A DOOMester rendszer ezeket söpri le az asztalról.
+          {t.lead}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -136,7 +237,7 @@ export default function WhyDoYouNeedThis() {
                 ))}
               </ul>
               <span className="text-[11px] text-amber-accent font-bold tracking-[0.08em] uppercase font-syne">
-                Részletek →
+                {t.details}
               </span>
             </motion.div>
           ))}

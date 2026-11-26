@@ -2,17 +2,29 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/lib/LanguageContext";
 
-const navItems = [
-  { label: "Főoldal", href: "#hero" },
-  { label: "Miért?", href: "#miert" },
-  { label: "Mit ad?", href: "#mit-ad" },
-  { label: "Felhasználói esetek", href: "#esetek" },
-  { label: "Példák", href: "#peldak" },
-  { label: "FAQ", href: "#faq" },
-];
+const hrefs = ["#hero", "#miert", "#mit-ad", "#esetek", "#peldak", "#faq"];
+
+const content = {
+  hu: {
+    nav: ["Főoldal", "Miért?", "Mit ad?", "Felhasználói esetek", "Példák", "FAQ"],
+    consult: "Konzultáció →",
+    menuClose: "Menü bezárása",
+    menuOpen: "Menü megnyitása",
+  },
+  en: {
+    nav: ["Home", "Why?", "What you get", "Use cases", "Examples", "FAQ"],
+    consult: "Consultation →",
+    menuClose: "Close menu",
+    menuOpen: "Open menu",
+  },
+};
 
 export default function Header() {
+  const { lang } = useLanguage();
+  const c = content[lang];
+  const navItems = hrefs.map((href, i) => ({ href, label: c.nav[i] }));
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -67,14 +79,14 @@ export default function Header() {
                 onClick={() => handleNav("#kapcsolat")}
                 className="ml-2 bg-amber-accent text-dark text-sm font-extrabold tracking-[0.07em] uppercase px-4 py-2 rounded-lg hover:bg-amber-light transition-colors font-syne"
               >
-                Konzultáció →
+                {c.consult}
               </button>
             </nav>
 
             {/* Mobile hamburger */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Menü bezárása" : "Menü megnyitása"}
+              aria-label={menuOpen ? c.menuClose : c.menuOpen}
               className="lg:hidden border border-amber-border rounded-md p-2 text-amber-accent transition-colors hover:bg-amber-dim"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -124,7 +136,7 @@ export default function Header() {
                 onClick={() => handleNav("#kapcsolat")}
                 className="bg-amber-accent text-dark text-sm font-extrabold tracking-[0.06em] uppercase px-4 py-3 rounded-lg hover:bg-amber-light transition-colors font-syne text-center"
               >
-                Konzultáció →
+                {c.consult}
               </button>
             </div>
           </motion.div>

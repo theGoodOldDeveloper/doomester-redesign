@@ -1,0 +1,3 @@
+name: Security system - You see everything, you know everything
+description: Motion sensors, camera integration and alarms that protect your home. You receive notifications on your phone if anything unusual happens.
+modaldescription: Home Assistant's security system provides full protection for your home. By integrating motion sensors, door and window sensors and cameras, it keeps watch over your home continuously. If anything unusual happens, you get a notification immediately on your phone or by email. The system can tell family members from strangers, so you don't have to deal with needless alarms. Camera recordings are stored automatically, and you can review them at any time.

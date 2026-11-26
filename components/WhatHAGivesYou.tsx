@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import SectionModal from "./SectionModal";
+import { useLanguage } from "@/lib/LanguageContext";
 
 interface Tab {
   id: string;
@@ -13,7 +14,7 @@ interface Tab {
   modalContent: React.ReactNode;
 }
 
-const tabs: Tab[] = [
+const tabsHu: Tab[] = [
   {
     id: "nyugalom",
     label: "Nyugalom 😌",
@@ -124,7 +125,139 @@ const tabs: Tab[] = [
   },
 ];
 
+const tabsEn: Tab[] = [
+  {
+    id: "nyugalom",
+    label: "Peace of mind 😌",
+    title: "The greatest gift: no need to worry",
+    intro: "Did I switch off the iron? Did I lock the gate? Are the kids home? One glance and you know. Or HA itself speaks up when something isn't right.",
+    features: [
+      "Notification if the gate stays open — and it speaks out loud if it hasn't been closed for 10 minutes",
+      "Automatic shut-off when everyone has left home",
+      "“Kid's home” notification on your phone",
+      "Iron, hair straightener — can be switched off remotely",
+      "Live camera view on your phone, from anywhere",
+    ],
+    modalContent: (
+      <>
+        <p>
+          Most smart home customers start with this feeling: they finally want to know what&apos;s
+          happening at home when they&apos;re not there. That&apos;s exactly what the system solves.
+        </p>
+        <p>
+          No need to turn the car around. No need to call your sister-in-law to go and check. No
+          need to brood over whether you locked the gate for the whole holiday. HA watches over
+          everything — and only speaks up when it&apos;s truly necessary. It doesn&apos;t sound the alarm
+          every 5 seconds, but uses humane logic: it warns you first, and if you don&apos;t react, it
+          speaks up loudly.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "sporalas",
+    label: "Savings ⚡",
+    title: "Several thousand forints a month — automatically",
+    intro: "A smart home doesn't just bring comfort — it pays back the investment too. Completely automatically, without you having to think about it.",
+    features: [
+      "Heating only heats where you actually are — not empty rooms",
+      "A/C and heating switch off if you leave a window open",
+      "The sprinkler doesn't start if it rained the day before",
+      "The boiler only heats when it's really needed",
+      "All lights switch off automatically when everyone leaves",
+    ],
+    modalContent: (
+      <>
+        <p>
+          Energy saving is one of the most tangible benefits of a smart home. Heating and cooling
+          make up 50–60% of most households&apos; electricity bills — and in most cases these devices
+          run even when they shouldn&apos;t.
+        </p>
+        <p>
+          The DOOMester system manages them smartly: it heats only where and when it&apos;s actually
+          needed. In an average household this means savings of 40,000–80,000 HUF a year — and
+          that&apos;s not a marketing trick, but a real, measurable result.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "egyszeruseg",
+    label: "Simplicity 🎛️",
+    title: "Set up once — works forever",
+    intro: "You don't need to understand the tech. You don't need to remember anything. The system does it, you just enjoy it.",
+    features: [
+      "“Good night” button: everything switches off, the alarm arms, the A/C goes into night mode",
+      "Hungarian voice commands, processed locally — even without internet",
+      "Physical switches stay — if something freezes, they still work",
+      "Your partner and kids can use it too, with separate profiles",
+      "Controllable remotely — even from your holiday",
+    ],
+    modalContent: (
+      <>
+        <p>
+          One of the most common fears: what if it&apos;s complicated? What if my wife/husband/parent
+          can&apos;t use it? That&apos;s a fair question — and exactly what I designed the DOOMester system
+          for.
+        </p>
+        <p>
+          I set up every system so that even the least tech-friendly family member can use it
+          comfortably. Simple icons, Hungarian labels, big buttons. The physical switches
+          don&apos;t disappear — if someone doesn&apos;t want an app, the traditional way works too. A
+          smart home is a help, not an obstacle.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "biztonság",
+    label: "Security 🔐",
+    title: "Your home protects itself — and notifies you",
+    intro: "Motion sensors, door sensors, cameras — all in one system, with smart logic. It doesn't raise false alarms, but if needed, it speaks up immediately.",
+    features: [
+      "Motion sensors at the doors, notification if an unauthorised person enters",
+      "Smart alarm that you arm — from your phone, anywhere",
+      "Camera sends a photo to your phone on motion",
+      "A signal if no movement is detected for a long time (e.g. for elderly parents)",
+      "Simulated presence: random light switching while you're away",
+    ],
+    modalContent: (
+      <>
+        <p>
+          Security doesn&apos;t mean getting an alarm every minute. A well-configured smart home knows
+          the difference: a pet&apos;s movement is different from an intruder&apos;s. The automations filter
+          genuine alarms with smart logic.
+        </p>
+        <p>
+          On top of that, the system actively protects your home while you&apos;re away: it switches
+          the lights on and off at random, as if you were home. No need to hire an expensive
+          security company — the system watches itself, and you can see what&apos;s happening from
+          anywhere.
+        </p>
+      </>
+    ),
+  },
+];
+
+const labels = {
+  hu: {
+    label: "Mit kapsz",
+    h2: "Amire valóban szükséged van",
+    lead: "Nem kütyügyűjtemény — egy láthatatlan háttérrendszer, ami rád dolgozik.",
+    details: "Részletek →",
+  },
+  en: {
+    label: "What you get",
+    h2: "What you actually need",
+    lead: "Not a pile of gadgets — an invisible background system that works for you.",
+    details: "Details →",
+  },
+};
+
 export default function WhatHAGivesYou() {
+  const { lang } = useLanguage();
+  const tabs = lang === "en" ? tabsEn : tabsHu;
+  const t = labels[lang];
   const [activeTab, setActiveTab] = useState("nyugalom");
   const [openModal, setOpenModal] = useState(false);
 
@@ -138,12 +271,12 @@ export default function WhatHAGivesYou() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="section-label mb-4">Mit kapsz</div>
+        <div className="section-label mb-4">{t.label}</div>
         <h2 className="text-3xl md:text-4xl font-extrabold text-cream tracking-tight leading-[1.25] mb-3 pb-1 font-manrope">
-          Amire valóban szükséged van
+          {t.h2}
         </h2>
         <p className="font-lora italic text-cream-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-          Nem kütyügyűjtemény — egy láthatatlan háttérrendszer, ami rád dolgozik.
+          {t.lead}
         </p>
 
         {/* Tabs */}
@@ -189,7 +322,7 @@ export default function WhatHAGivesYou() {
               ))}
             </ul>
             <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-amber-accent font-syne">
-              Részletek →
+              {t.details}
             </span>
           </motion.div>
         </AnimatePresence>

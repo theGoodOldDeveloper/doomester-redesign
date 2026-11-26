@@ -1,0 +1,3 @@
+name: Smart lighting - Automatic lights, scenes, energy saving
+description: Automatic brightness control and colour changes to suit the time of day. The lighting adjusts itself in the morning, evening and at night, making life more comfortable.
+modaldescription: A smart lighting system lets the lights switch on and off automatically according to the time of day. With Home Assistant you can set the colour, intensity and timing of the lighting. For example, in the morning you can use a cool white light, and in the evening a warm, reddish tone for better sleep. The system can be integrated with Zigbee, Z-Wave or WiFi devices, and can even control coloured RGB LED strips.

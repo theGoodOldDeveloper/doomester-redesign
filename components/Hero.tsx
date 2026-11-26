@@ -2,22 +2,71 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useLanguage } from "@/lib/LanguageContext";
 
-const stats = [
-  { num: "1", label: "alkalmazás az összes eszköznek" },
-  { num: "15p", label: "ingyenes konzultáció" },
-  { num: "24/7", label: "működik internet nélkül is" },
-  { num: "30 év", label: "IT tapasztalat a hátad mögött" },
-];
+const content = {
+  hu: {
+    stats: [
+      { num: "1", label: "alkalmazás az összes eszköznek" },
+      { num: "15p", label: "ingyenes konzultáció" },
+      { num: "24/7", label: "működik internet nélkül is" },
+      { num: "30 év", label: "IT tapasztalat a hátad mögött" },
+    ],
+    badge: (
+      <>
+        <span className="text-cream">D</span>igitális{" "}
+        <span className="text-cream">O</span>kos{" "}
+        <span className="text-cream">O</span>tthon{" "}
+        <span className="text-cream">Mester</span>
+      </>
+    ),
+    badgeSub: "Home Assistant szakértő",
+    h1a: "Az otthonod",
+    h1b: "végre rád figyel",
+    lead: "Láthatatlan kényelem, összehangolt rendszerek és modern harmónia — anélkül, hogy egyetlen gombot megnyomnál.",
+    cta1: "Konzultáció / Kapcsolat",
+    cta2: "Miért kell nekem ez?",
+  },
+  en: {
+    stats: [
+      { num: "1", label: "app for all your devices" },
+      { num: "15m", label: "free consultation" },
+      { num: "24/7", label: "works without internet too" },
+      { num: "30 yrs", label: "of IT experience behind you" },
+    ],
+    badge: (
+      <>
+        <span className="text-cream">D</span>igital{" "}
+        <span className="text-cream">S</span>mart{" "}
+        <span className="text-cream">H</span>ome{" "}
+        <span className="text-cream">Master</span>
+      </>
+    ),
+    badgeSub: "Home Assistant expert",
+    h1a: "Your home",
+    h1b: "finally looks out for you",
+    lead: "Invisible comfort, coordinated systems and modern harmony — without you pressing a single button.",
+    cta1: "Consultation / Contact",
+    cta2: "Why do I need this?",
+  },
+};
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const c = content[lang];
+  const stats = c.stats;
+
   const scrollTo = (href: string) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="hero" className="container-custom pt-10 pb-12 md:pt-16 md:pb-16">
+    <section id="hero" className="container-custom relative pt-10 pb-12 md:pt-16 md:pb-16">
+      <div className="absolute top-2 right-4 sm:right-6 lg:right-8 z-30">
+        <LanguageSwitcher />
+      </div>
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
 
         {/* Left: text */}
@@ -33,11 +82,8 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className="inline-block bg-amber-dim border border-amber-border text-amber-accent text-[10px] font-bold tracking-[0.14em] uppercase px-3 py-1.5 rounded-full mb-5 font-syne text-center"
           >
-            <span className="text-cream">D</span>igitális{" "}
-            <span className="text-cream">O</span>kos{" "}
-            <span className="text-cream">O</span>tthon{" "}
-            <span className="text-cream">Mester</span>
-            <span className="block mt-1 opacity-70">Home Assistant szakértő</span>
+            {c.badge}
+            <span className="block mt-1 opacity-70">{c.badgeSub}</span>
           </motion.span>
 
           <motion.h1
@@ -46,8 +92,8 @@ export default function Hero() {
             transition={{ delay: 0.25, duration: 0.6 }}
             className="text-4xl md:text-5xl lg:text-5xl font-extrabold leading-[1.25] tracking-tight text-cream mb-4 pb-1 font-manrope"
           >
-            Az otthonod{" "}
-            <span className="text-amber-accent">végre rád figyel</span>
+            {c.h1a}{" "}
+            <span className="text-amber-accent">{c.h1b}</span>
           </motion.h1>
 
           <motion.p
@@ -56,8 +102,7 @@ export default function Hero() {
             transition={{ delay: 0.35, duration: 0.6 }}
             className="font-lora italic text-base md:text-lg text-cream-muted leading-relaxed mb-8 max-w-xl"
           >
-            Láthatatlan kényelem, összehangolt rendszerek és modern harmónia —
-            anélkül, hogy egyetlen gombot megnyomnál.
+            {c.lead}
           </motion.p>
 
           <motion.div
@@ -70,13 +115,13 @@ export default function Hero() {
               onClick={() => scrollTo("#kapcsolat")}
               className="bg-amber-accent text-dark font-extrabold text-sm tracking-[0.06em] uppercase px-6 py-3.5 rounded-xl hover:bg-amber-light transition-colors font-syne"
             >
-              Konzultáció / Kapcsolat
+              {c.cta1}
             </button>
             <button
               onClick={() => scrollTo("#miert")}
               className="border border-[rgba(140,100,160,0.3)] text-cream-muted font-bold text-sm tracking-[0.06em] uppercase px-6 py-3.5 rounded-xl hover:text-purple-soft hover:border-[rgba(140,100,160,0.5)] transition-colors font-syne"
             >
-              Miért kell nekem ez?
+              {c.cta2}
             </button>
           </motion.div>
 

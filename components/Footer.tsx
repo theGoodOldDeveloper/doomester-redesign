@@ -2,8 +2,23 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useLanguage } from "@/lib/LanguageContext";
+
+const content = {
+  hu: {
+    title: "Kapcsolat",
+    copyright: "© 2025 The Good Old Developer. Minden jog fenntartva. Minden sor kód mögött egy kávé ☕",
+  },
+  en: {
+    title: "Contact",
+    copyright: "© 2025 The Good Old Developer. All rights reserved. A coffee behind every line of code ☕",
+  },
+};
 
 export default function Footer() {
+  const { lang } = useLanguage();
+  const c = content[lang];
+
   return (
     <footer className="border-t border-card-border mt-8">
       <div className="container-custom py-10">
@@ -16,7 +31,7 @@ export default function Footer() {
         >
           <div className="bg-dark-card border border-card-border rounded-2xl p-7 md:p-10 mb-6">
             <h3 className="text-xl font-extrabold mb-6 text-center text-amber-accent font-manrope tracking-wide">
-              Kapcsolat
+              {c.title}
             </h3>
             <div className="space-y-4 text-center">
               {[
@@ -46,7 +61,7 @@ export default function Footer() {
 
           <div className="text-center">
             <p className="font-lora text-[12px] text-[rgba(255,255,255,0.15)]">
-              © 2025 The Good Old Developer. Minden jog fenntartva. Minden sor kód mögött egy kávé ☕
+              {c.copyright}
             </p>
           </div>
         </motion.div>
